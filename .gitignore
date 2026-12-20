@@ -1,0 +1,10 @@
+# Java and Maven
+target/
+*.class
+
+# Keep secret files private
+src/main/resources/jwt.properties
+src/main/resources/db.properties
+
+# IDE files
+nb-configuration/
