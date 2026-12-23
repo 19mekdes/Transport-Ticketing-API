@@ -61,8 +61,8 @@ public class PaymentService {
 
         if (payment == null
                ||  payment.getBookingId() == null
-                || payment.getBookingId() <= 0
-                || payment.getAmount() == null
+               ||  payment.getBookingId() <= 0
+               ||  payment.getAmount() == null
                ||  payment.getAmount().compareTo(BigDecimal.ZERO) <= 0
                 || authenticatedStaffId <= 0) {
 
@@ -70,66 +70,86 @@ public class PaymentService {
                     "Enter a valid booking ID and amount.");
         }
 
-        // CHECK BOOKING STATUS AND TRIP FARE
         String checkSql =
                 "SELECT b.status, t.fare "
                 + "FROM bookings b "
                 + "JOIN trips t ON b.trip_id = t.id "
-                + "WHERE b.id = ?";
+                + "WHERE b.id = ? "
+                + "FOR UPDATE OF b";
 
-        try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement checkPs =
-                     con.prepareStatement(checkSql)) {
-
-            checkPs.setLong(1, payment.getBookingId());
-
-            try (ResultSet rs = checkPs.executeQuery()) {
-
-                if (!rs.next()) {
-                    throw new IllegalArgumentException(
-                            "Booking does not exist.");
-                }
-
-                String bookingStatus = rs.getString("status");
-                BigDecimal tripFare = rs.getBigDecimal("fare");
-
-                if (!"RESERVED".equals(bookingStatus)
-                        && !"CHECKED_IN".equals(bookingStatus)) {
-
-                    throw new IllegalArgumentException(
-                            "Payment is not allowed for this booking status.");
-                }
-
-                if (payment.getAmount().compareTo(tripFare) != 0) {
-                    throw new IllegalArgumentException(
-                            "Payment amount must match the trip fare: "
-                            + tripFare);
-                }
-            }
-        }
-
-        // INSERT PAYMENT
-        String sql = "INSERT INTO payments "
+        String insertSql =
+                "INSERT INTO payments "
                 + "(booking_id, amount, status, paid_at, recorded_by) "
                 + "VALUES (?, ?, 'PAID', ?, ?) "
                 + "RETURNING *";
 
-        try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DatabaseConnection.getConnection()) {
 
-            ps.setLong(1, payment.getBookingId());
-            ps.setBigDecimal(2, payment.getAmount());
-            ps.setTimestamp(3,
-                    Timestamp.valueOf(LocalDateTime.now()));
-            ps.setLong(4, authenticatedStaffId);
- try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return mapPayment(rs);
+            con.setAutoCommit(false);
+
+            try {
+                // LOCK BOOKING AND CHECK STATUS
+                try (PreparedStatement checkPs =
+                        con.prepareStatement(checkSql)) {
+
+                    checkPs.setLong(1, payment.getBookingId());
+
+                    try (ResultSet rs = checkPs.executeQuery()) {
+
+                        if (!rs.next()) {
+                            throw new IllegalArgumentException(
+                                    "Booking does not exist.");
+                        }
+
+                        String bookingStatus = rs.getString("status");
+                        BigDecimal tripFare = rs.getBigDecimal("fare");
+
+                        if (!"RESERVED".equals(bookingStatus)
+                                && !"CHECKED_IN".equals(bookingStatus)) {
+
+                            throw new IllegalArgumentException(
+                                    "Payment is not allowed for this booking status.");
+                        }
+
+                        if (payment.getAmount().compareTo(tripFare) != 0) {
+                            throw new IllegalArgumentException(
+                                    "Payment amount must match the trip fare: "
+                                    + tripFare);
+                        }
+                    }
                 }
+
+                // INSERT PAYMENT
+                try (PreparedStatement ps =
+                        con.prepareStatement(insertSql)) {
+                  ps.setLong(1, payment.getBookingId());
+                    ps.setBigDecimal(2, payment.getAmount());
+                    ps.setTimestamp(3,
+                            Timestamp.valueOf(LocalDateTime.now()));
+                    ps.setLong(4, authenticatedStaffId);
+
+                    try (ResultSet rs = ps.executeQuery()) {
+
+                        if (rs.next()) {
+                            Payment savedPayment = mapPayment(rs);
+                            con.commit();
+                            return savedPayment;
+                        }
+                    }
+                }
+
+                con.rollback();
+                return null;
+
+            } catch (SQLException | RuntimeException e) {
+
+                con.rollback();
+                throw e;
+
+            } finally {
+                con.setAutoCommit(true);
             }
         }
-
-        return null;
     }
 
     // REFUND PAYMENT

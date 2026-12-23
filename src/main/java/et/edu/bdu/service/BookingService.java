@@ -123,7 +123,7 @@ public class BookingService {
         return seats;
     }
 
-    // CREATE PASSENGER RESERVATION USING AUTHENTICATED USER ID
+    // CREATE PASSENGER RESERVATION
     public Booking createReservation(
             Booking booking, long authenticatedUserId)
             throws SQLException {
@@ -137,7 +137,7 @@ public class BookingService {
                ||  booking.getPassengerPhone() == null
                ||  booking.getPassengerPhone().trim().isEmpty()
                ||  authenticatedUserId <= 0) {
-throw new IllegalArgumentException(
+           throw new IllegalArgumentException(
                     "Enter all required booking details.");
         }
 
@@ -169,20 +169,20 @@ throw new IllegalArgumentException(
         return null;
     }
 
-    // CREATE WALK-IN BOOKING USING AUTHENTICATED AGENT ID
+    // CREATE WALK-IN BOOKING
     public Booking createWalkInBooking(
             Booking booking, long authenticatedAgentId)
             throws SQLException {
 
-        if (booking == null 
+        if (booking == null
                ||  booking.getTripId() == null
                ||  booking.getTripId() <= 0
-                || booking.getSeatNumber() <= 0
-                || booking.getPassengerName() == null
-                || booking.getPassengerName().trim().isEmpty()
-                || booking.getPassengerPhone() == null
+               ||  booking.getSeatNumber() <= 0
+               ||  booking.getPassengerName() == null
+               ||  booking.getPassengerName().trim().isEmpty()
+               ||  booking.getPassengerPhone() == null
                ||  booking.getPassengerPhone().trim().isEmpty()
-                || authenticatedAgentId <= 0) {
+               ||  authenticatedAgentId <= 0) {
 
             throw new IllegalArgumentException(
                     "Enter passenger details, trip and seat.");
@@ -255,6 +255,26 @@ throw new IllegalArgumentException(
 
             ps.setLong(1, id);
  return ps.executeUpdate() > 0;
+        }
+    }
+
+    // EXPIRE UNPAID ONLINE RESERVATIONS AFTER 15 MINUTES
+    public int expireUnpaidReservations() throws SQLException {
+
+        String sql = "UPDATE bookings b "
+                + "SET status = 'EXPIRED' "
+                + "WHERE b.booking_type = 'RESERVATION' "
+                + "AND b.status = 'RESERVED' "
+                + "AND b.created_at <= CURRENT_TIMESTAMP - INTERVAL '15 minutes' "
+                + "AND NOT EXISTS ("
+                + "    SELECT 1 FROM payments p "
+                + "    WHERE p.booking_id = b.id"
+                + ")";
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            return ps.executeUpdate();
         }
     }
 

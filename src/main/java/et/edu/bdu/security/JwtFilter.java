@@ -1,4 +1,6 @@
-package et.edu.bdu.security;
+ package et.edu.bdu.security;
+
+import et.edu.bdu.service.UserService;
 
 import jakarta.annotation.Priority;
 import jakarta.ws.rs.Priorities;
@@ -11,10 +13,13 @@ import jakarta.ws.rs.ext.Provider;
 
 import java.io.IOException;
 import java.security.Principal;
+import java.sql.SQLException;
 
 @Provider
 @Priority(Priorities.AUTHENTICATION)
 public class JwtFilter implements ContainerRequestFilter {
+
+    private final UserService userService = new UserService();
 
     @Override
     public void filter(ContainerRequestContext requestContext)
@@ -30,9 +35,10 @@ public class JwtFilter implements ContainerRequestFilter {
         String authorization =
                 requestContext.getHeaderString("Authorization");
 
-        if (authorization == null ||
-                 !authorization.startsWith("Bearer ")) {
+        if (authorization == null
+              ||   !authorization.startsWith("Bearer ")) {
             abortRequest(requestContext,
+                    Response.Status.UNAUTHORIZED,
                     "Authentication token is required.");
             return;
         }
@@ -41,6 +47,7 @@ public class JwtFilter implements ContainerRequestFilter {
 
         if (token.isEmpty() || !JwtUtil.validateToken(token)) {
             abortRequest(requestContext,
+                    Response.Status.UNAUTHORIZED,
                     "Invalid or expired token.");
             return;
         }
@@ -49,9 +56,20 @@ public class JwtFilter implements ContainerRequestFilter {
             Long userId = JwtUtil.getUserId(token);
             String role = JwtUtil.getRole(token);
 
-            if (userId == null ||  role == null) {
+            if (userId == null || role == null) {
                 abortRequest(requestContext,
+                        Response.Status.UNAUTHORIZED,
                         "Invalid authentication token.");
+                return;
+            }
+
+            // Check current account status in the database
+            boolean active = userService.isUserActive(userId);
+
+            if (!active) {
+                abortRequest(requestContext,
+                        Response.Status.FORBIDDEN,
+                        "Your account is inactive.");
                 return;
             }
 
@@ -82,24 +100,24 @@ public class JwtFilter implements ContainerRequestFilter {
             };
 
             requestContext.setSecurityContext(securityContext);
-
             requestContext.setProperty("userId", userId);
             requestContext.setProperty("userRole", role);
 
         } catch (Exception e) {
             abortRequest(requestContext,
+                    Response.Status.UNAUTHORIZED,
                     "Invalid authentication token.");
         }
     }
 
     private void abortRequest(
             ContainerRequestContext requestContext,
+            Response.Status status,
             String message) {
-
-        requestContext.abortWith(
-                Response.status(Response.Status.UNAUTHORIZED)
+ requestContext.abortWith(
+                Response.status(status)
                         .type(MediaType.APPLICATION_JSON)
-                        .entity("{\"error\":\"" + message + "\"}")
+                        .entity(java.util.Map.of("error", message))
                         .build()
         );
     }
