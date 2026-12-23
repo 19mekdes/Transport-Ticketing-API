@@ -196,11 +196,10 @@ export default function MyBookingsPage() {
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                statusFilter === st
-                  ? 'bg-navy-900 text-white shadow-sm'
-                  : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100'
-              }`}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${statusFilter === st
+                ? 'bg-navy-900 text-white shadow-sm'
+                : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100'
+                }`}
             >
               {st === 'ALL' ? 'All Bookings' : st.replace('_', ' ')}
             </button>
