@@ -358,9 +358,8 @@ export default function SearchTripsPage() {
         }
         subtitle={
           activeTrip
-            ? `Departure: ${formatDateTime(activeTrip.departureTime)} • ${
-                activeBus ? `${activeBus.model} (${activeBus.plateNumber})` : ''
-              }`
+            ? `Departure: ${formatDateTime(activeTrip.departureTime)} • ${activeBus ? `${activeBus.model} (${activeBus.plateNumber})` : ''
+            }`
             : ''
         }
         maxWidth="max-w-4xl"
