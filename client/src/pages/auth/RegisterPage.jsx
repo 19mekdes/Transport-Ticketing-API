@@ -98,154 +98,154 @@ export default function RegisterPage() {
       <div className="mx-auto flex max-w-7xl items-center justify-center px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="w-full max-w-lg overflow-hidden rounded-3xl bg-white p-6 sm:p-10 shadow-elevated ring-1 ring-slate-200/80">
           <h1 className="text-2xl font-extrabold text-navy-900">Create Passenger Account</h1>
-            <p className="mt-1 text-sm text-slate-500">
-              Fill in your details below to register on SwiftRoute.
-            </p>
+          <p className="mt-1 text-sm text-slate-500">
+            Fill in your details below to register on SwiftRoute.
+          </p>
 
-            {apiError && (
-              <div className="mt-4">
-                <ErrorBanner message={apiError} />
+          {apiError && (
+            <div className="mt-4">
+              <ErrorBanner message={apiError} />
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+            <div>
+              <label htmlFor="reg-name" className="label-text">
+                Full Name
+              </label>
+              <div className="relative">
+                <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  id="reg-name"
+                  type="text"
+                  autoComplete="name"
+                  value={form.fullName}
+                  onChange={(e) => updateField('fullName', e.target.value)}
+                  placeholder="Abebe Bikila"
+                  className={`input-field pl-10 ${errors.fullName ? 'border-rose-400' : ''}`}
+                />
               </div>
-            )}
+              {errors.fullName && (
+                <p className="mt-1 text-xs font-medium text-rose-600">{errors.fullName}</p>
+              )}
+            </div>
 
-            <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="reg-name" className="label-text">
-                  Full Name
+                <label htmlFor="reg-email" className="label-text">
+                  Email Address
                 </label>
                 <div className="relative">
-                  <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                   <input
-                    id="reg-name"
-                    type="text"
-                    autoComplete="name"
-                    value={form.fullName}
-                    onChange={(e) => updateField('fullName', e.target.value)}
-                    placeholder="Abebe Bikila"
-                    className={`input-field pl-10 ${errors.fullName ? 'border-rose-400' : ''}`}
+                    id="reg-email"
+                    type="email"
+                    autoComplete="email"
+                    value={form.email}
+                    onChange={(e) => updateField('email', e.target.value)}
+                    placeholder="you@example.com"
+                    className={`input-field pl-10 ${errors.email ? 'border-rose-400' : ''}`}
                   />
                 </div>
-                {errors.fullName && (
-                  <p className="mt-1 text-xs font-medium text-rose-600">{errors.fullName}</p>
-                )}
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="reg-email" className="label-text">
-                    Email Address
-                  </label>
-                  <div className="relative">
-                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                    <input
-                      id="reg-email"
-                      type="email"
-                      autoComplete="email"
-                      value={form.email}
-                      onChange={(e) => updateField('email', e.target.value)}
-                      placeholder="you@example.com"
-                      className={`input-field pl-10 ${errors.email ? 'border-rose-400' : ''}`}
-                    />
-                  </div>
-                  {errors.email && (
-                    <p className="mt-1 text-xs font-medium text-rose-600">{errors.email}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label htmlFor="reg-phone" className="label-text">
-                    Phone Number
-                  </label>
-                  <div className="relative">
-                    <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                    <input
-                      id="reg-phone"
-                      type="tel"
-                      autoComplete="tel"
-                      value={form.phone}
-                      onChange={(e) => updateField('phone', e.target.value)}
-                      placeholder="+251 911 000 000"
-                      className={`input-field pl-10 ${errors.phone ? 'border-rose-400' : ''}`}
-                    />
-                  </div>
-                  {errors.phone && (
-                    <p className="mt-1 text-xs font-medium text-rose-600">{errors.phone}</p>
-                  )}
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="reg-password" className="label-text">
-                  Password (min. 8 characters)
-                </label>
-                <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                  <input
-                    id="reg-password"
-                    type={showPassword ? 'text' : 'password'}
-                    autoComplete="new-password"
-                    value={form.password}
-                    onChange={(e) => updateField('password', e.target.value)}
-                    placeholder="At least 8 characters"
-                    className={`input-field pl-10 pr-10 ${errors.password ? 'border-rose-400' : ''}`}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-slate-600"
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
-                </div>
-                {errors.password && (
-                  <p className="mt-1 text-xs font-medium text-rose-600">{errors.password}</p>
+                {errors.email && (
+                  <p className="mt-1 text-xs font-medium text-rose-600">{errors.email}</p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="reg-confirm" className="label-text">
-                  Confirm Password
+                <label htmlFor="reg-phone" className="label-text">
+                  Phone Number
                 </label>
                 <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                   <input
-                    id="reg-confirm"
-                    type={showConfirm ? 'text' : 'password'}
-                    autoComplete="new-password"
-                    value={form.confirmPassword}
-                    onChange={(e) => updateField('confirmPassword', e.target.value)}
-                    placeholder="Re-enter your password"
-                    className={`input-field pl-10 pr-10 ${errors.confirmPassword ? 'border-rose-400' : ''}`}
+                    id="reg-phone"
+                    type="tel"
+                    autoComplete="tel"
+                    value={form.phone}
+                    onChange={(e) => updateField('phone', e.target.value)}
+                    placeholder="+251 911 000 000"
+                    className={`input-field pl-10 ${errors.phone ? 'border-rose-400' : ''}`}
                   />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirm((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-slate-600"
-                    aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
-                  >
-                    {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
                 </div>
-                {errors.confirmPassword && (
-                  <p className="mt-1 text-xs font-medium text-rose-600">
-                    {errors.confirmPassword}
-                  </p>
+                {errors.phone && (
+                  <p className="mt-1 text-xs font-medium text-rose-600">{errors.phone}</p>
                 )}
               </div>
+            </div>
 
-              <Button type="submit" size="lg" loading={submitting} className="w-full mt-2">
-                Create Account
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </form>
+            <div>
+              <label htmlFor="reg-password" className="label-text">
+                Password (min. 8 characters)
+              </label>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  id="reg-password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="new-password"
+                  value={form.password}
+                  onChange={(e) => updateField('password', e.target.value)}
+                  placeholder="At least 8 characters"
+                  className={`input-field pl-10 pr-10 ${errors.password ? 'border-rose-400' : ''}`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-slate-600"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+              {errors.password && (
+                <p className="mt-1 text-xs font-medium text-rose-600">{errors.password}</p>
+              )}
+            </div>
 
-            <p className="mt-6 text-center text-sm text-slate-600">
-              Already have an account?{' '}
-              <Link to="/login" className="font-semibold text-brand-600 hover:text-brand-700">
-                Sign in
-              </Link>
-            </p>
+            <div>
+              <label htmlFor="reg-confirm" className="label-text">
+                Confirm Password
+              </label>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  id="reg-confirm"
+                  type={showConfirm ? 'text' : 'password'}
+                  autoComplete="new-password"
+                  value={form.confirmPassword}
+                  onChange={(e) => updateField('confirmPassword', e.target.value)}
+                  placeholder="Re-enter your password"
+                  className={`input-field pl-10 pr-10 ${errors.confirmPassword ? 'border-rose-400' : ''}`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirm((prev) => !prev)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-slate-600"
+                  aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
+                >
+                  {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+              {errors.confirmPassword && (
+                <p className="mt-1 text-xs font-medium text-rose-600">
+                  {errors.confirmPassword}
+                </p>
+              )}
+            </div>
+
+            <Button type="submit" size="lg" loading={submitting} className="w-full mt-2">
+              Create Account
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </form>
+
+          <p className="mt-6 text-center text-sm text-slate-600">
+            Already have an account?{' '}
+            <Link to="/login" className="font-semibold text-brand-600 hover:text-brand-700">
+              Sign in
+            </Link>
+          </p>
         </div>
       </div>
     </PublicLayout>

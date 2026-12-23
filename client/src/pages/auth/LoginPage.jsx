@@ -83,94 +83,94 @@ export default function LoginPage() {
       <div className="mx-auto flex max-w-7xl items-center justify-center px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
         <div className="w-full max-w-md overflow-hidden rounded-3xl bg-white p-6 sm:p-10 shadow-elevated ring-1 ring-slate-200/80">
           <h1 className="text-2xl font-extrabold text-navy-900">Welcome Back</h1>
-            <p className="mt-1 text-sm text-slate-500">
-              Enter your credentials to access your SwiftRoute account.
-            </p>
+          <p className="mt-1 text-sm text-slate-500">
+            Enter your credentials to access your SwiftRoute account.
+          </p>
 
-            {infoNotice && (
-              <div className="mt-4 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-xs font-medium text-brand-800">
-                {infoNotice}
+          {infoNotice && (
+            <div className="mt-4 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-xs font-medium text-brand-800">
+              {infoNotice}
+            </div>
+          )}
+
+          {registeredEmail && (
+            <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800">
+              Account created successfully! Please sign in with your email and password.
+            </div>
+          )}
+
+          {apiError && (
+            <div className="mt-4">
+              <ErrorBanner message={apiError} />
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+            <div>
+              <label htmlFor="login-email" className="label-text">
+                Email Address
+              </label>
+              <div className="relative">
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  id="login-email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className={`input-field pl-10 ${errors.email ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/10' : ''}`}
+                />
               </div>
-            )}
+              {errors.email && (
+                <p className="mt-1 text-xs font-medium text-rose-600">{errors.email}</p>
+              )}
+            </div>
 
-            {registeredEmail && (
-              <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800">
-                Account created successfully! Please sign in with your email and password.
+            <div>
+              <label htmlFor="login-password" className="label-text">
+                Password
+              </label>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  id="login-password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  className={`input-field pl-10 pr-10 ${errors.password ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/10' : ''}`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-slate-600"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
               </div>
-            )}
+              {errors.password && (
+                <p className="mt-1 text-xs font-medium text-rose-600">{errors.password}</p>
+              )}
+            </div>
 
-            {apiError && (
-              <div className="mt-4">
-                <ErrorBanner message={apiError} />
-              </div>
-            )}
+            <Button type="submit" size="lg" loading={submitting} className="w-full">
+              Sign In
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </form>
 
-            <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-              <div>
-                <label htmlFor="login-email" className="label-text">
-                  Email Address
-                </label>
-                <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                  <input
-                    id="login-email"
-                    type="email"
-                    autoComplete="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className={`input-field pl-10 ${errors.email ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/10' : ''}`}
-                  />
-                </div>
-                {errors.email && (
-                  <p className="mt-1 text-xs font-medium text-rose-600">{errors.email}</p>
-                )}
-              </div>
-
-              <div>
-                <label htmlFor="login-password" className="label-text">
-                  Password
-                </label>
-                <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                  <input
-                    id="login-password"
-                    type={showPassword ? 'text' : 'password'}
-                    autoComplete="current-password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your password"
-                    className={`input-field pl-10 pr-10 ${errors.password ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/10' : ''}`}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-slate-600"
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
-                </div>
-                {errors.password && (
-                  <p className="mt-1 text-xs font-medium text-rose-600">{errors.password}</p>
-                )}
-              </div>
-
-              <Button type="submit" size="lg" loading={submitting} className="w-full">
-                Sign In
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </form>
-
-            <p className="mt-6 text-center text-sm text-slate-600">
-              New passenger?{' '}
-              <Link
-                to="/register"
-                className="font-semibold text-brand-600 hover:text-brand-700"
-              >
-                Create an account
-              </Link>
-            </p>
+          <p className="mt-6 text-center text-sm text-slate-600">
+            New passenger?{' '}
+            <Link
+              to="/register"
+              className="font-semibold text-brand-600 hover:text-brand-700"
+            >
+              Create an account
+            </Link>
+          </p>
         </div>
       </div>
     </PublicLayout>
