@@ -60,10 +60,6 @@ export function clearStoredAuth() {
   sessionStorage.removeItem(USER_KEY);
 }
 
-/**
- * Tracks booking IDs belonging to a passenger so they can be live-fetched
- * via GET /bookings/{id} on the backend.
- */
 export function getTrackedBookingIds(userId) {
   if (!userId) return [];
   try {

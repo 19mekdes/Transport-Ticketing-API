@@ -9,18 +9,12 @@ export function formatCurrency(amount) {
   }).format(num);
 }
 
-/**
- * Extracts a human-readable error message from Axios error responses,
- * handling both JSON ({ error }, { message }) and plain-text responses
- * returned by Jakarta REST resources.
- */
 export function extractErrorMessage(err, fallback = 'An unexpected error occurred.') {
   if (!err) return fallback;
 
   if (err.response) {
     const { data, status } = err.response;
     if (typeof data === 'string' && data.trim().length > 0) {
-      // Strip potential HTML error pages from GlassFish
       if (data.trim().startsWith('<')) {
         return `Server error (${status}). Please try again.`;
       }
