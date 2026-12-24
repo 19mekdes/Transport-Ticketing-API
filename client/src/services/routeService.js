@@ -27,12 +27,9 @@ export const routeService = {
     return data;
   },
 
-  // Matches RouteResource @DELETE @Path("/{id}")
   async deactivateRoute(id) {
     await api.delete(`/routes/${id}`);
   },
-
-  // Matches RouteResource @POST @Path("/{id}/activate")
   async activateRoute(id) {
     const { data } = await api.post(`/routes/${id}/activate`);
     return data;

@@ -1,7 +1,3 @@
-/**
- * Safely parses Java LocalDateTime strings ("2026-12-23T08:30:00")
- * or Jackson/JSON-B numeric arrays ([2026, 12, 23, 8, 30, 0]).
- */
 export function parseBackendDateTime(value) {
   if (!value) return null;
   if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
@@ -87,10 +83,6 @@ export function toInputDateTimeValue(value) {
   return `${y}-${m}-${d}T${hh}:${mm}`;
 }
 
-/**
- * Formats an HTML datetime-local input ("2026-12-25T08:30")
- * into Java LocalDateTime ISO format ("2026-12-25T08:30:00").
- */
 export function toBackendLocalDateTime(inputVal) {
   if (!inputVal) return '';
   return inputVal.length === 16 ? `${inputVal}:00` : inputVal;
