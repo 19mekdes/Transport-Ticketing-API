@@ -12,7 +12,6 @@ const api = axios.create({
   timeout: 15000,
 });
 
-// Attach JWT Bearer token automatically to authenticated requests
 api.interceptors.request.use(
   (config) => {
     const url = config.url || '';
@@ -29,8 +28,6 @@ api.interceptors.request.use(
   },
   (error) => Promise.reject(error)
 );
-
-// Handle 401 and 403 responses centrally
 api.interceptors.response.use(
   (response) => response,
   (error) => {

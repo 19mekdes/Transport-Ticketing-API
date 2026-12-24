@@ -28,13 +28,10 @@ export const busService = {
     });
     return data;
   },
-
-  // Matches BusResource @DELETE @Path("/{id}")
   async deactivateBus(id) {
     await api.delete(`/buses/${id}`);
   },
 
-  // Matches BusResource @POST @Path("/{id}/activate")
   async activateBus(id) {
     const { data } = await api.post(`/buses/${id}/activate`);
     return data;
