@@ -158,7 +158,6 @@ export default function PassengerDashboard() {
       subtitle="Search upcoming trips, reserve seats, and track your active tickets."
     >
       <div className="space-y-7">
-        {/* Welcome Hero + Quick Search */}
         <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 p-6 sm:p-8 text-white shadow-elevated">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
