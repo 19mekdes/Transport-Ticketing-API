@@ -1,12 +1,6 @@
 import { useMemo } from 'react';
 import { Armchair, Compass, DoorOpen } from 'lucide-react';
 
-/**
- * Interactive 2+2 coach bus seat selector.
- * Maps seats 1..seatCapacity into rows with a realistic central aisle,
- * driver cabin at the front-left, boarding entrance at the front-right,
- * and optional 5-seat rear bench if capacity leaves a remainder.
- */
 export default function SeatMap({
   seatCapacity = 44,
   bookedSeats = [],
@@ -59,31 +53,28 @@ export default function SeatMap({
         type="button"
         disabled={isBooked || disabled}
         onClick={() => onSelectSeat?.(seatNumber)}
-        aria-label={`Seat ${seatNumber} (${positionLabel}) - ${
-          isBooked ? 'Booked' : isSelected ? 'Selected' : 'Available'
-        }`}
+        aria-label={`Seat ${seatNumber} (${positionLabel}) - ${isBooked ? 'Booked' : isSelected ? 'Selected' : 'Available'
+          }`}
         aria-pressed={isSelected}
         title={
           isBooked
             ? `Seat ${seatNumber} — Already booked`
             : `Seat ${seatNumber} (${positionLabel})`
         }
-        className={`relative flex h-11 w-11 sm:h-12 sm:w-12 flex-col items-center justify-center rounded-xl border text-xs font-bold transition-all duration-150 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 ${
-          isBooked
+        className={`relative flex h-11 w-11 sm:h-12 sm:w-12 flex-col items-center justify-center rounded-xl border text-xs font-bold transition-all duration-150 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 ${isBooked
             ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400'
             : isSelected
-            ? 'border-brand-600 bg-brand-600 text-white shadow-md ring-4 ring-brand-500/20 -translate-y-0.5'
-            : 'border-slate-200 bg-white text-navy-900 hover:border-brand-500 hover:bg-brand-50/70 hover:text-brand-700 hover:-translate-y-0.5 shadow-sm'
-        }`}
+              ? 'border-brand-600 bg-brand-600 text-white shadow-md ring-4 ring-brand-500/20 -translate-y-0.5'
+              : 'border-slate-200 bg-white text-navy-900 hover:border-brand-500 hover:bg-brand-50/70 hover:text-brand-700 hover:-translate-y-0.5 shadow-sm'
+          }`}
       >
         <Armchair
-          className={`h-3.5 w-3.5 mb-0.5 ${
-            isBooked
+          className={`h-3.5 w-3.5 mb-0.5 ${isBooked
               ? 'text-slate-300'
               : isSelected
-              ? 'text-white'
-              : 'text-slate-400'
-          }`}
+                ? 'text-white'
+                : 'text-slate-400'
+            }`}
         />
         <span>{seatNumber}</span>
         {isBooked && (

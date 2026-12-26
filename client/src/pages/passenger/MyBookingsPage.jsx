@@ -153,7 +153,7 @@ export default function MyBookingsPage() {
       subtitle="Track live reservation statuses, view boarding details, or cancel eligible bookings."
     >
       <div className="space-y-6">
-        {/* Top Controls: Lookup by ID + Book New */}
+
         <div className="card-surface p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <form
             onSubmit={handleLookupById}
@@ -189,7 +189,6 @@ export default function MyBookingsPage() {
           </div>
         </div>
 
-        {/* Status Filter Pills */}
         <div className="flex flex-wrap items-center gap-2">
           {['ALL', 'RESERVED', 'CHECKED_IN', 'CANCELLED', 'EXPIRED'].map((st) => (
             <button
