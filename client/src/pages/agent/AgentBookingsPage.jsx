@@ -308,8 +308,6 @@ export default function AgentBookingsPage({ roleTitle = 'Agent' }) {
           }
         />
       </div>
-
-      {/* Seat Check-In Confirmation */}
       <ConfirmDialog
         open={Boolean(checkInTarget)}
         onClose={() => setCheckInTarget(null)}
@@ -324,8 +322,6 @@ export default function AgentBookingsPage({ roleTitle = 'Agent' }) {
         }
         confirmText="Confirm Check-In"
       />
-
-      {/* Record Payment Modal */}
       <Modal
         open={Boolean(payTarget)}
         onClose={() => setPayTarget(null)}

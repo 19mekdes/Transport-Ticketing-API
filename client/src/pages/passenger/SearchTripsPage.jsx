@@ -45,8 +45,6 @@ export default function SearchTripsPage() {
   const [buses, setBuses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-
-  // Active Seat Selection Modal State
   const [activeTrip, setActiveTrip] = useState(null);
   const [bookedSeats, setBookedSeats] = useState([]);
   const [loadingSeats, setLoadingSeats] = useState(false);
@@ -56,8 +54,6 @@ export default function SearchTripsPage() {
   const [passengerPhone, setPassengerPhone] = useState(user?.phone || '');
   const [formErrors, setFormErrors] = useState({});
   const [submittingBooking, setSubmittingBooking] = useState(false);
-
-  // Confirmation Ticket Modal State
   const [confirmedBooking, setConfirmedBooking] = useState(null);
   const [confirmedTrip, setConfirmedTrip] = useState(null);
 
@@ -346,8 +342,6 @@ export default function SearchTripsPage() {
           </div>
         )}
       </div>
-
-      {/* Interactive Seat Selection & Reservation Modal */}
       <Modal
         open={Boolean(activeTrip)}
         onClose={closeSeatSelection}
